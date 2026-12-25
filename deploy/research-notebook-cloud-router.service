@@ -1,0 +1,13 @@
+[Unit]
+Description=Research Notebook private cloud routing
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/node %h/notebook/scripts/notebook-cloud-router.mjs
+Restart=always
+RestartSec=5
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=default.target

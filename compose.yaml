@@ -1,0 +1,31 @@
+services:
+  notebook:
+    build: .
+    image: research-notebook:local
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:4177:4177"
+    environment:
+      NOTEBOOK_PRIMARY_ROOT: ${NOTEBOOK_PRIMARY_ROOT:-${PWD}}
+      NOTEBOOK_OWNER: ${NOTEBOOK_OWNER:-}
+      NOTEBOOK_ORIGINS: ${NOTEBOOK_ORIGINS:-http://127.0.0.1:4177,http://localhost:4177}
+      CHOKIDAR_USEPOLLING: "1"
+      CHOKIDAR_INTERVAL: "1000"
+    volumes:
+      - ./content:/app/content
+      - ./config:/app/config
+      - ./.state:/app/.state
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

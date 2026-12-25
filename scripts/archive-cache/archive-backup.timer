@@ -1,0 +1,9 @@
+[Unit]
+Description=Check for new cluster-a archives every fifteen minutes
+
+[Timer]
+OnCalendar=*-*-* *:00/15:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

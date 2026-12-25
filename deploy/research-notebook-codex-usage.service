@@ -1,0 +1,16 @@
+[Unit]
+Description=Research Notebook weekly Codex allowance snapshot
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/node %h/notebook/scripts/notebook-codex-usage.mjs --serve
+WorkingDirectory=%h/notebook
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=35
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

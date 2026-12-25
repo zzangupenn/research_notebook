@@ -1,0 +1,15 @@
+[Unit]
+Description=Check the Research Notebook private ChatGPT connector
+ConditionPathExists=%h/notebook/.state/cloud-tunnel/runtime.key
+Wants=research-notebook-cloud-router.service
+After=research-notebook-cloud-router.service
+
+[Service]
+Type=oneshot
+# The official native runtime supervises its detached daemon. Completing this
+# status/recovery check must not kill that daemon with the check's cgroup.
+KillMode=process
+ExecStart=/usr/bin/python3 %h/notebook/scripts/notebook-cloud-runtime.py
+TimeoutStartSec=100
+StandardOutput=null
+StandardError=journal

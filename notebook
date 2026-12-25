@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+notebook_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if command -v node >/dev/null 2>&1; then
+  exec node "$notebook_dir/scripts/notebook.mjs" "$@"
+fi
+for notebook_node in "$HOME/.local/lib/notebook-runtime/bin/node" "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"; do
+  if [ -x "$notebook_node" ]; then
+    exec "$notebook_node" "$notebook_dir/scripts/notebook.mjs" "$@"
+  fi
+done
+cd "$notebook_dir"
+exec docker compose exec -T notebook node scripts/notebook.mjs "$@"

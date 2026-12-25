@@ -1,0 +1,17 @@
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!index.html
+!vite.config.mjs
+!app/
+!app/**
+!public/
+!public/**
+!scripts/
+!scripts/**
+**/__pycache__
+**/*.pyc
+**/.env*
+**/*.key
+**/*.pem

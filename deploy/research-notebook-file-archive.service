@@ -1,0 +1,16 @@
+[Unit]
+Description=Research Notebook File Archive status collector
+After=network-online.target gnome-keyring-ssh.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Research/Notes
+Environment=SSH_AUTH_SOCK=%t/keyring/ssh
+ExecStart=/usr/bin/python3 %h/Research/Notes/scripts/notebook-file-archive.py
+Restart=on-failure
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,103 @@
+.file-archive{--archive-usage-color:#e8c75d;padding-bottom:22px}
+.file-archive .page-heading h1,
+.file-archive :is(h2,h3,th,summary,code),
+.topbar-file-archive .breadcrumb strong,
+.archive-toolbar .button{font-weight:400}
+.file-archive .page-heading{margin-bottom:14px}
+.file-archive h2,.file-archive h3{margin:0;color:var(--text-strong)}
+.file-archive h2{font-size:15px}
+.file-archive h3{font-size:13px}
+.file-archive code{font-size:.9em;overflow-wrap:anywhere}
+.archive-grid{display:grid;gap:10px;margin-bottom:10px}
+.archive-activity-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.archive-storage-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+.archive-panel{min-width:0;border:1px solid var(--border);border-radius:7px;background:var(--panel);padding:12px 14px}
+.archive-panel p,.archive-caption,.archive-collection-body p{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
+.archive-panel-heading,.archive-capacity-numbers{display:flex;align-items:center;justify-content:space-between;column-gap:8px;row-gap:4px;flex-wrap:wrap}
+.archive-panel-heading>span:not(.archive-badge),.archive-panel-heading>code,.archive-capacity-numbers>code{font-size:11px;color:var(--text-muted)}
+.archive-capacity-numbers{margin-top:8px;font-size:12px;line-height:1.3;font-variant-numeric:tabular-nums}
+.archive-capacity-numbers small{font-size:12px;color:var(--text-muted)}
+.archive-meter{--archive-meter-fill:var(--blue);display:block;width:100%;height:6px;margin-top:8px;border:0;border-radius:4px;overflow:hidden;background:var(--border);accent-color:var(--blue)}
+.archive-filesystem-meter{appearance:none;--archive-meter-fill:linear-gradient(90deg,var(--archive-usage-color) 0 var(--archive-share),var(--blue) var(--archive-share) 100%)}
+.archive-usage-dot{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:var(--archive-usage-color)}
+.archive-meter::-webkit-progress-bar{background:var(--border)}
+.archive-meter::-webkit-progress-value{background:var(--archive-meter-fill);border-radius:4px}
+.archive-meter::-moz-progress-bar{background:var(--archive-meter-fill);border-radius:4px}
+.file-archive > .archive-caption{margin-bottom:12px}
+.archive-badge{display:inline-block;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:11px;color:var(--text-muted)}
+.archive-badge.good{color:#89c995}
+.archive-badge.warning,.file-archive .archive-warning{color:#e8b982}
+.archive-badge.danger{color:#ff8c85}
+.archive-coverage-totals,.archive-collection-counts{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;color:var(--text-muted);font-size:12px}
+.archive-coverage-totals{margin:8px 0}
+.archive-collection-list details{border-top:1px solid var(--border)}
+.archive-collection-list summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;cursor:pointer;padding:8px 0;font-size:13px;list-style:none}
+.archive-collection-list summary::-webkit-details-marker{display:none}
+.archive-collection-list details[open] > summary > svg{transform:rotate(90deg)}
+.archive-project-name{display:flex;align-items:center;gap:7px;min-width:0;color:var(--text-strong)}
+.archive-project-name a{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;color:var(--text-muted);flex:none}
+.archive-project-name .project-square.project-color-icon{width:23px;height:23px;flex:none;border-radius:5px}
+.archive-project-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.archive-project-name a:hover,.archive-project-name a:focus-visible{color:var(--blue);text-decoration:underline}
+.archive-collection-counts{justify-content:flex-end;max-width:min(45vw,220px)}
+.archive-collection-counts span{white-space:nowrap}
+.archive-collection-body{padding:0 0 10px 23px;font-size:12px}
+.archive-collection-body h3{margin-top:7px}
+.archive-collection-body ul{margin:3px 0;padding-left:16px}
+.archive-projects{margin-bottom:10px}
+.archive-project-search{display:flex;align-items:center;gap:8px;margin:10px 0;color:var(--text-muted);border:1px solid var(--border);border-radius:5px;padding:0 8px}
+.archive-project-search:focus-within{border-color:var(--blue)}
+.archive-project-search input{width:100%;min-width:0;padding:7px 0;background:transparent;border:0;outline:none;color:var(--text-strong);font:inherit;font-size:13px}
+.archive-collection-list .archive-bundles > summary{grid-template-columns:auto 1fr;color:var(--text-muted);font-size:12px}
+.archive-collection-list summary:hover{color:var(--blue)}
+.archive-collection-list summary:hover .archive-project-title{color:var(--blue)}
+@media(max-width:520px){
+  .archive-collection-counts{max-width:33vw;gap:2px}
+  .archive-collection-counts span{white-space:normal;text-align:right}
+  .archive-experiment > summary{grid-template-columns:auto minmax(0,1fr)}
+  .archive-experiment-hosts{grid-column:2}
+}
+.archive-experiments{margin:0 0 8px 17px;padding-left:9px;border-left:1px solid var(--border)}
+.archive-experiment-title{display:block;margin-top:3px;color:var(--text-muted);font-size:12px;overflow-wrap:anywhere}
+.archive-experiment-hosts{color:var(--text-muted);white-space:nowrap;font-size:11px}
+.archive-locations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px;padding:2px 0 10px 17px}
+.archive-location{min-width:0;padding:9px;border:1px solid var(--border);border-radius:5px;font-size:12px}
+.archive-location > code{display:block;margin:5px 0 8px}
+.archive-location > .button{display:inline-flex;gap:4px;align-items:center}
+.archive-location > .archive-caption{margin-left:6px}
+.archive-more{margin:5px 0}
+.archive-table{overflow-x:auto}
+.archive-table table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;font-variant-numeric:tabular-nums;margin-top:6px;white-space:nowrap}
+.archive-table :is(th,td){padding:7px 10px 7px 0;border-bottom:1px solid var(--border)}
+.archive-table th{color:var(--text-muted)}
+.archive-latest,.archive-history{border-top:1px solid var(--border);margin-top:10px;padding-top:9px}
+.archive-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.archive-toolbar time{white-space:nowrap;color:var(--text-muted);font-size:11px;font-variant-numeric:tabular-nums}
+#file-archive-toolbar{flex:none}
+.topbar-file-archive .archive-toolbar .button{min-height:30px;white-space:nowrap}
+.archive-narrow-timestamp{display:none}
+@media(max-width:1050px){
+  .archive-toolbar time{display:none}
+  .archive-narrow-timestamp{display:block}
+}
+@media(max-width:680px){
+  .archive-toolbar .button{width:30px;padding:0;justify-content:center}
+  .archive-toolbar .button span{display:none}
+}
+.archive-uploads ul{list-style:none;margin:4px 0 0;padding:0}
+.archive-upload-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);min-width:0}
+.archive-upload-row:last-child{border-bottom:0}
+.archive-upload-name{grid-column:1/-1}
+.archive-upload-name,.archive-upload-progress{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;min-width:0}
+.archive-upload-row :is(time,.archive-upload-name>span,.archive-upload-progress>span:not(.archive-badge)){color:var(--text-muted);font-size:11px}
+.archive-upload-progress progress{width:64px;height:5px;accent-color:var(--blue)}
+.archive-upload-row time{white-space:nowrap}
+.archive-transfer-estimate{grid-column:1/-1;color:var(--text-muted);font-size:12px;font-variant-numeric:tabular-nums}
+.archive-upload-history{border-top:1px solid var(--border);margin-top:5px;padding-top:7px}
+.file-archive :is(.archive-upload-history,.archive-history) summary{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text-muted);font-size:12px;list-style:none}
+.file-archive :is(.archive-upload-history,.archive-history)[open] summary svg{transform:rotate(90deg)}
+.file-archive :is(.archive-upload-history,.archive-history) summary::-webkit-details-marker{display:none}
+@media(max-width:460px){
+  .archive-upload-row{grid-template-columns:minmax(0,1fr)}
+  .archive-upload-row time{white-space:normal}
+}

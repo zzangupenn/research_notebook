@@ -1,0 +1,193 @@
+[data-ink='yellow'] {
+  --ink: #f3c957;
+}
+[data-ink='green'] {
+  --ink: #65d598;
+}
+[data-ink='blue'] {
+  --ink: #6aafff;
+}
+[data-ink='pink'] {
+  --ink: #f58db9;
+}
+.markdown-preview mark[data-entry-highlight] {
+  /* Expand each painted line without changing where the text wraps. */
+  padding: 2px;
+  margin-inline: -2px;
+  background: color-mix(in srgb, var(--ink) 29%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: inset 0 -1px color-mix(in srgb, var(--ink) 62%, transparent);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.markdown-preview.highlight-picker-off mark[data-entry-highlight] {
+  cursor: inherit;
+}
+.markdown-preview:not(.highlight-picker-off) mark[data-entry-highlight]:hover {
+  background: color-mix(in srgb, var(--ink) 43%, transparent);
+}
+.highlight-palette {
+  position: fixed;
+  z-index: 160;
+  --picker-button: 28px;
+  left: 0;
+  top: 0;
+  width: max-content;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 2px;
+  border-radius: 8px;
+  background: #252529;
+  border: 1px solid #ffffff25;
+  color: #ccc;
+  box-shadow: 0 5px 20px #0007;
+}
+@media (pointer: coarse) {
+  .highlight-palette {
+    --picker-button: 34px;
+  }
+}
+.highlight-palette button {
+  display: grid;
+  place-items: center;
+  min-width: var(--picker-button);
+  height: var(--picker-button);
+  border-radius: 5px;
+  touch-action: manipulation;
+}
+.highlight-palette button[data-ink] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 60px;
+  height: 36px;
+  padding: 0 4px;
+  font-size: 11px;
+  line-height: 1.1;
+  font-weight: 500;
+  color: #e6e6ea;
+}
+@media (max-width: 350px) {
+  .highlight-palette button[data-ink] {
+    min-width: 55px;
+    padding: 0 2px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 310px) {
+  .highlight-palette {
+    display: grid;
+    grid-template-columns: repeat(2, max-content) var(--picker-button);
+  }
+  .highlight-palette button:not([data-ink]) { grid-column: 3; grid-row: 2; }
+  .highlight-palette button:last-child { grid-row: 1; }
+}
+.highlight-palette button:hover,
+.highlight-palette button:focus-visible,
+.highlight-remove:hover {
+  background: #ffffff15;
+  color: white;
+}
+.highlight-palette span {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  color: #161617;
+}
+.highlight-tools .entry-tool-button span {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.highlight-tools [aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.highlight-items {
+  margin: 5px 0 0 6px;
+  display: grid;
+  gap: 9px;
+}
+.highlight-items > div {
+  display: flex;
+  align-items: start;
+  border-left: 3px solid var(--ink);
+  border-radius: 2px;
+}
+.highlight-jump {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 3px 7px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.highlight-jump span {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.highlight-jump:hover:not(:disabled) {
+  color: var(--blue);
+}
+.highlight-jump small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+.highlight-remove {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+.highlight-picker-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--text);
+  padding: 6px;
+  margin-bottom: 4px;
+  gap: 8px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+.highlight-picker-switch:hover {
+  background: #ffffff09;
+}
+.highlight-picker-switch span {
+  display: block;
+  width: 28px;
+  border-radius: 10px;
+  background: #626269;
+  padding: 3px;
+}
+.highlight-picker-switch span::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+}
+.highlight-picker-switch[aria-checked='true'] span {
+  background: #007acc;
+}
+.highlight-picker-switch[aria-checked='true'] span::before {
+  transform: translateX(12px);
+}

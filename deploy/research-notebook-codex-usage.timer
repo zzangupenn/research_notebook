@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Research Notebook Codex usage every five minutes
+
+[Timer]
+OnStartupSec=20
+OnUnitInactiveSec=5min
+AccuracySec=10s
+Unit=research-notebook-codex-usage.service
+
+[Install]
+WantedBy=timers.target

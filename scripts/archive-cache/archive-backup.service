@@ -1,0 +1,11 @@
+[Unit]
+Description=Check and back up published cluster-a archives
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/archive-backup --auto --workers 1 --bwlimit-mib 25
+TimeoutStartSec=infinity
+Nice=8
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+UMask=0077

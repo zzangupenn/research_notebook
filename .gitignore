@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Notebook runtime, operator configuration, local agents and user data
+/node_modules/
+/content/
+/config/
+/.state/
+/.tools/
+/dist/
+/output/
+/reports/
+/backups/
+/.vscode/
+/.idea/
+/coverage/
+/test-results/
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.sqlite*
+*.db
+*.log
+*.tar*
+*.zip
+*.bak
+*.tmp
+__pycache__/

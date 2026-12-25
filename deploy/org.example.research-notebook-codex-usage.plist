@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>org.example.research-notebook-codex-usage</string>
+  <key>ProgramArguments</key><array>
+    <string>/Users/USER/.local/lib/notebook-runtime/bin/node</string>
+    <string>/Users/USER/notebook/scripts/notebook-codex-usage.mjs</string>
+    <string>--serve</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/USER/notebook</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ProcessType</key><string>Background</string>
+  <key>StandardOutPath</key><string>/Users/USER/Library/Logs/ResearchNotebook/codex-usage.log</string>
+  <key>StandardErrorPath</key><string>/Users/USER/Library/Logs/ResearchNotebook/codex-usage-error.log</string>
+</dict></plist>

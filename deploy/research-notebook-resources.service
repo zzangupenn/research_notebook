@@ -1,0 +1,18 @@
+[Unit]
+Description=Research Notebook resource monitoring
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/node %h/notebook/scripts/notebook-resources.mjs
+WorkingDirectory=%h/notebook
+Restart=on-failure
+RestartSec=5
+UMask=0077
+TimeoutStopSec=30
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

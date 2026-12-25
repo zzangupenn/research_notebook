@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep the Research Notebook private ChatGPT connector running
+
+[Timer]
+OnStartupSec=30s
+OnUnitInactiveSec=60s
+AccuracySec=10s
+Unit=research-notebook-cloud.service
+
+[Install]
+WantedBy=timers.target
