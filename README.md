@@ -1,10 +1,98 @@
 # Research Notebook
 
-A self-hosted Markdown notebook with collaborative editing, project journals, linked experiment navigation, signed reviews, version history, a calendar, tasks and an agent API.
+A self-hosted Markdown workspace for research notes, experiments and reviews. Write together, follow links between runs, and let agents update reports through the [notebook API](AGENTS.md).
 
-This repository contains application source, tests, generic deployment templates and [agent instructions](AGENTS.md). It contains no existing notebook or deployment credentials. First startup creates local state, a starter project and the built-in welcome page. The conference and quotation lists start empty.
+![A 3D map of eight experiment clusters rotating and zooming into one run and its connections](docs/showcase/orbit.gif)
+
+*Figure 1. The Deep Space survey connects 264 experiments through 1,208 references. Each star opens a journal report.* [Full map](docs/showcase/navigator.png) · [Selected experiment](docs/showcase/detail.png)
+
+## Try the demo
+
+Use Node.js 24, pnpm 11 and Python 3. From a fresh checkout, run
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm demo
+```
+
+Open the private local link printed in your terminal. The demo creates a temporary notebook on your computer. **Ctrl+C stops the server and deletes the demo, including your edits.** For a persistent notebook, see [Run locally](#run-locally).
+
+All screenshots and animations show the actual app with fictional data. The demo includes five sample projects, simulated monitoring data and a scripted two-round review. It needs no agent accounts, compute servers or cloud credentials.
+
+## Follow a dip in starlight
+
+A simulated star dims by 1%. How much can we learn about the planet passing in front of it? Follow the same observation from the experiment log to a reviewed note.
+
+### Find the experiment
+
+Open **Deep Space → Navigator**. Drag to pan, right-drag or Ctrl-drag to rotate, and scroll to zoom. Search for `Space_J264` to see its connections, or find it in the **Experiment Journal**.
+
+![Journal rows with launch times, progress, comments, ratings and links to reports](docs/showcase/journal.png)
+
+*Figure 2. The journal keeps running and completed experiments together. The starred observation contains 440 measurements.*
+
+<details>
+<summary>Open the report and see the simulated transit</summary>
+
+![An archived experiment report showing a light curve with a flat one percent dip](docs/showcase/report.png)
+
+*Figure 3. The model follows the brightness of the simulated star as the planet crosses its disc.* [Watch the transit](demo/media/transit.mp4) · [Full-size plot](demo/media/transit.png)
+
+</details>
+
+### Write up the result
+
+In **Deep Space**, open **Measuring a planet from a dip in starlight** and choose **Split**. Edit the Markdown alongside the rendered plot, equation and table. Click the preview to jump to the corresponding source.
+
+![Split editor with Markdown on the left and a rendered transit curve and radius equation on the right](docs/showcase/editor.png)
+
+*Figure 4. For a uniformly bright star, a planet blocking 1% of its light has one tenth of its radius.*
+
+### Review the claim
+
+Open **Review → View shared version → Preview**. The reviewer asks whether the star has uniform brightness and whether a single transit gives the orbital period. The proposer states the assumption and suggests a second observation.
+
+![Opening a completed review and switching to the rendered comparison of the proposed changes](docs/showcase/review.gif)
+
+*Figure 5. The two simulated participants use the notebook’s signing process. The main entry stays unchanged until the owner applies the shared draft.* [Signed conclusions](docs/showcase/review.png) · [Highlighted changes](docs/showcase/revision.png)
+
+## Around the notebook
+
+<details>
+<summary>Overview, projects and calendar</summary>
+
+![Overview with tasks, daily activity, project totals and recent writing](docs/showcase/overview.png)
+
+*Figure 6. Start with deadlines, activity and recent writing across projects.*
+
+![Deep Space project with a pinned experiment and notes filtered by type and publication status](docs/showcase/project.png)
+
+*Figure 7. Each project groups brainstorms, experiments, papers and thoughts alongside its journal.*
+
+![Monthly activity heat maps and fictional conference deadlines](docs/showcase/calendar.png)
+
+*Figure 8. Select a date to see entries, experiments and tasks for that day.*
+
+</details>
+
+<details>
+<summary>Compute resources and archive coverage</summary>
+
+![Resource dashboard with simulated CPU, memory, disk and GPU utilization](docs/showcase/resources.png)
+
+*Figure 9. Compare available GPUs and resource use across simulated machines.*
+
+![Archive dashboard showing upload activity, storage space and project backup coverage](docs/showcase/archive.png)
+
+*Figure 10. Track uploads, available storage and verified backup coverage by project.*
+
+</details>
+
+The demo includes a [data generator](demo/seed.mjs) and ready-to-use [media](demo/media/). To regenerate the plot and silent clip, run `python3 demo/figures.py` with NumPy, Matplotlib and FFmpeg installed.
 
 ## Run locally
+
+A normal start creates local state, a starter project and a welcome page. The sample projects are available only in the demo. The repository includes source, tests, generic deployment templates and [agent instructions](AGENTS.md). It contains no personal notebook or deployment credentials. The conference and quotation lists start empty.
 
 Use Node.js 24, pnpm 11 and Python 3. Chromium and Poppler provide PDF support. Browser tests use Google Chrome or the browser selected by `CHROME_PATH`.
 
